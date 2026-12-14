@@ -148,3 +148,4 @@ I learn by building complete, reproducible lab environments—connecting Layer 2
 ---
 
 <sub>Visual asset notices and icon licenses: <a href="./THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a>.</sub>
+<!-- Profile README active -->
