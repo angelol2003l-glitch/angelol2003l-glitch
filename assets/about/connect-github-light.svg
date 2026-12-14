@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 32" width="218" height="32" role="img" aria-labelledby="cg-light">
+  <title id="cg-light">GitHub Profile — angelol2003l-glitch</title>
+  <rect x="0.5" y="0.5" width="217" height="31" rx="8" fill="#F6F8FA" stroke="#8C959F" />
+  <circle cx="16" cy="16" r="4" fill="#0A0A0A" />
+  <text x="28" y="20" fill="#57606A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" letter-spacing="0.4">GITHUB</text>
+  <line x1="76" y1="8" x2="76" y2="24" stroke="#D0D7DE" />
+  <text x="86" y="20" fill="#0A0A0A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">angelol2003l-glitch</text>
+</svg>

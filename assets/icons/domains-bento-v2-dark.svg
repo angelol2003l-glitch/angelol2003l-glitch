@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 396" width="880" height="396" role="img" aria-labelledby="domv2-dark">
+  <title id="domv2-dark">Engineering Domains — Bento Grid Modular</title>
+  <g transform="translate(0, 0)">
+    <rect x="0.5" y="0.5" width="431" height="122" rx="14" fill="#151517" stroke="#3E3E42" />
+    <g transform="translate(284, 10)" opacity="0.55"><path d="M18 46 Q46 18 82 36 T134 22" fill="none" stroke="#5C5C62" stroke-width="1.2" stroke-dasharray="3 4"/><circle cx="18" cy="46" r="2.5" fill="#5C5C62"/><circle cx="82" cy="36" r="2.5" fill="#5C5C62"/></g>
+    <rect x="18" y="18" width="38" height="38" rx="9" fill="#1C1C1E" stroke="#5C5C62" />
+    <g transform="translate(25, 25)"><path d="M17.5 19H7a5 5 0 0 1-.6-9.96A6.5 6.5 0 0 1 19 10.5a4.5 4.5 0 0 1-1.5 8.5Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="68" y="34" fill="#FFFFFF" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Cloud Computing</text>
+    <text x="68" y="52" fill="#737373" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">AWS · VPC · IAM</text>
+    <text x="18" y="82" fill="#D4D4D4" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">AWS fundamentals, VPC design, compute,</text>
+    <text x="18" y="101" fill="#A3A3A3" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">storage, IAM &amp; resilient cloud architecture.</text>
+  </g>
+  <g transform="translate(448, 0)">
+    <rect x="0.5" y="0.5" width="431" height="122" rx="14" fill="#151517" stroke="#3E3E42" />
+    <g transform="translate(284, 10)" opacity="0.55"><path d="M12 42 L48 16 L88 42 L126 16 M48 16 V46" fill="none" stroke="#5C5C62" stroke-width="1.2"/><circle cx="48" cy="16" r="3" fill="#1C1C1E" stroke="#5C5C62"/><circle cx="88" cy="42" r="3" fill="#1C1C1E" stroke="#5C5C62"/></g>
+    <rect x="18" y="18" width="38" height="38" rx="9" fill="#1C1C1E" stroke="#5C5C62" />
+    <g transform="translate(25, 25)"><path d="M4 5h5v5H4zm11 0h5v5h-5zm-5.5 9h5v5h-5zM9 7.5h6M6.5 10l4 4m7-4-4 4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="68" y="34" fill="#FFFFFF" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Network Engineering</text>
+    <text x="68" y="52" fill="#737373" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">OSPF · BGP · BFD</text>
+    <text x="18" y="82" fill="#D4D4D4" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Switching, L3 routing, OSPF, eBGP, BFD,</text>
+    <text x="18" y="101" fill="#A3A3A3" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Containerlab, FRRouting &amp; SDN exploration.</text>
+  </g>
+  <g transform="translate(0, 136)">
+    <rect x="0.5" y="0.5" width="431" height="122" rx="14" fill="#151517" stroke="#3E3E42" />
+    <g transform="translate(284, 10)" opacity="0.55"><rect x="16" y="18" width="24" height="16" rx="4" fill="none" stroke="#5C5C62" stroke-width="1.2"/><path d="M40 26 H64" stroke="#5C5C62" stroke-width="1.2"/><rect x="64" y="18" width="24" height="16" rx="4" fill="none" stroke="#5C5C62" stroke-width="1.2"/><path d="M88 26 H112" stroke="#5C5C62" stroke-width="1.2"/></g>
+    <rect x="18" y="18" width="38" height="38" rx="9" fill="#1C1C1E" stroke="#5C5C62" />
+    <g transform="translate(25, 25)"><path d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5z" fill="#FFFFFF" /></g>
+    <text x="68" y="34" fill="#FFFFFF" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">DevOps</text>
+    <text x="68" y="52" fill="#737373" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">DOCKER · CI/CD · GIT</text>
+    <text x="18" y="82" fill="#D4D4D4" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Docker containerization, Compose stacks,</text>
+    <text x="18" y="101" fill="#A3A3A3" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Git workflows, GitHub Actions &amp; GitLab CI.</text>
+  </g>
+  <g transform="translate(448, 136)">
+    <rect x="0.5" y="0.5" width="431" height="122" rx="14" fill="#151517" stroke="#3E3E42" />
+    <g transform="translate(284, 10)" opacity="0.55"><rect x="28" y="12" width="84" height="10" rx="3" fill="none" stroke="#5C5C62" stroke-width="1.1"/><rect x="28" y="26" width="84" height="10" rx="3" fill="none" stroke="#5C5C62" stroke-width="1.1"/><circle cx="36" cy="17" r="1.5" fill="#5C5C62"/><circle cx="36" cy="31" r="1.5" fill="#5C5C62"/></g>
+    <rect x="18" y="18" width="38" height="38" rx="9" fill="#1C1C1E" stroke="#5C5C62" />
+    <g transform="translate(25, 25)"><path d="M3 4h18v6H3zm0 10h18v6H3zm4-7h1m-1 10h1m5-10h5m-5 10h5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="68" y="34" fill="#FFFFFF" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">IT Infrastructure</text>
+    <text x="68" y="52" fill="#737373" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">LINUX · WINSVR · VM</text>
+    <text x="18" y="82" fill="#D4D4D4" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Linux &amp; Windows Server administration,</text>
+    <text x="18" y="101" fill="#A3A3A3" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">virtualization, hypervisors &amp; troubleshooting.</text>
+  </g>
+  <g transform="translate(0, 272)">
+    <rect x="0.5" y="0.5" width="431" height="122" rx="14" fill="#151517" stroke="#3E3E42" />
+    <g transform="translate(284, 10)" opacity="0.55"><path d="M10 42 L34 34 L54 38 L78 20 L102 28 L128 14" fill="none" stroke="#5C5C62" stroke-width="1.4"/><circle cx="78" cy="20" r="2.5" fill="#FFFFFF" opacity="0.6"/></g>
+    <rect x="18" y="18" width="38" height="38" rx="9" fill="#1C1C1E" stroke="#5C5C62" />
+    <g transform="translate(25, 25)"><path d="M23.02 10.59a8.58 8.58 0 0 0-.862-3.034 8.91 8.91 0 0 0-1.789-2.445c.337-1.342-.413-2.505-.413-2.505-1.292-.08-2.113.4-2.416.62a9.8 9.8 0 0 0-1.542-.508 9.9 9.9 0 0 0-.875-.161C14.557.753 12.94 0 12.94 0c-1.804 1.145-2.147 2.744-2.147 2.744l-.018.093c-.38.11-.753.245-1.121.397a8.87 8.87 0 0 0-1.557.87l-.063-.029c-2.497-.955-4.716.195-4.716.195-.203 2.658.996 4.33 1.235 4.636a11.61 11.61 0 0 0-.607 2.635C1.636 12.677.953 15.014.953 15.014c1.926 2.214 4.171 2.351 4.171 2.351.285.509.615.994.986 1.446.156.19.32.371.488.548-.704 2.009.099 3.68.099 3.68 2.144.08 3.553-.937 3.849-1.173a9.78 9.78 0 0 0 3.164.501h.345c1.01 1.44 2.788 1.646 2.788 1.646 1.264-1.332 1.337-2.653 1.337-2.94v-.118a7.88 7.88 0 0 0 2.173-2.3c1.43.083 2.437-.885 2.437-.885-.236-1.49-1.085-2.216-1.264-2.354l-.065-.046c.02-.25.028-.5.028-.75v-.546a6.22 6.22 0 0 0-2.09-4.104 6.02 6.02 0 0 0-3.222-1.46 6.29 6.29 0 0 0-.85-.048l-.318.013a4.78 4.78 0 0 0-3.335 1.695c-.332.4-.592.84-.768 1.297a4.59 4.59 0 0 0-.312 1.817c.01.47.11.94.29 1.38a3.55 3.55 0 0 0 2.248 1.884c.33.098.66.14.971.137.4-.01.8-.09 1.17-.24a2.63 2.63 0 0 0 .914-.415.248.248 0 0 0 .039-.35.244.244 0 0 0-.309-.06 2.48 2.48 0 0 1-1.38.28 2.58 2.58 0 0 1-1.39-.65 2.52 2.52 0 0 1-.805-1.475c-.04-.39.02-.79.18-1.15a3.16 3.16 0 0 1 2.29-1.82 4.04 4.04 0 0 1 3.31 1.67c.36.56.55 1.22.54 1.89-.02.83-.28 1.63-.75 2.31a5.05 5.05 0 0 1-3.237 2.014c-.9.13-1.83.02-2.68-.31a6.78 6.78 0 0 1-3.4-2.274 6.62 6.62 0 0 1-1.46-3.746c-.04-1.08.16-2.16.58-3.16a7.04 7.04 0 0 1 2.41-2.86 7.18 7.18 0 0 1 3.39-1.26c1.27-.11 2.55.12 3.69.67 1.15.56 2.13 1.41 2.84 2.47.41.62.72 1.31.92 2.03a.19.19 0 0 0 .201.142.186.186 0 0 0 .172-.184z" fill="#FFFFFF" /></g>
+    <text x="68" y="34" fill="#FFFFFF" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Automation &amp; Observability</text>
+    <text x="68" y="52" fill="#737373" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">PYTHON · PROM · GRAFANA</text>
+    <text x="18" y="82" fill="#D4D4D4" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Python &amp; Bash scripting, SNMP telemetry,</text>
+    <text x="18" y="101" fill="#A3A3A3" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Prometheus metrics, Grafana &amp; Alertmanager.</text>
+  </g>
+  <g transform="translate(448, 272)">
+    <rect x="0.5" y="0.5" width="431" height="122" rx="14" fill="#151517" stroke="#3E3E42" />
+    <g transform="translate(284, 10)" opacity="0.55"><path d="M70 10 L102 20 V34 C102 44 88 52 70 56 C52 52 38 44 38 34 V20 Z" fill="none" stroke="#5C5C62" stroke-width="1.1" opacity="0.7"/></g>
+    <rect x="18" y="18" width="38" height="38" rx="9" fill="#1C1C1E" stroke="#5C5C62" />
+    <g transform="translate(25, 25)"><path d="M12 2.5 19.5 5.5v5.5c0 4.7-3.1 8.5-7.5 10.5-4.4-2-7.5-5.8-7.5-10.5V5.5L12 2.5Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></g>
+    <text x="68" y="34" fill="#FFFFFF" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Cybersecurity</text>
+    <text x="68" y="52" fill="#737373" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8">HARDENING · SIEM</text>
+    <text x="18" y="82" fill="#D4D4D4" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Credential hygiene, secret isolation,</text>
+    <text x="18" y="101" fill="#A3A3A3" font-family="'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">network segmentation &amp; SIEM study.</text>
+  </g>
+</svg>
