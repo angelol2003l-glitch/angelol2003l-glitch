@@ -6,19 +6,18 @@ Run from the repository root:
 or after installing scripts/banner/requirements.txt:
     python scripts/banner/generate.py
 
-No portrait photo is required: the left VISUAL.MAP panel starts from Angelo's
-geometric AL monogram (from angelolopez.dev) and morphs via optimal transport
-into Linux, Docker, AWS, and Python particle silhouettes.
+Reuses a single set of 600 particles across:
+    Python -> Linux -> Docker -> AWS -> AL -> Python
+Each figure holds for 2 s and transitions for 1 s (15 s continuous SMIL loop).
 """
 
 from __future__ import annotations
 
 import html
-from collections import deque
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw
 from scipy.optimize import linear_sum_assignment
 from scipy.spatial.distance import cdist
 
@@ -28,14 +27,21 @@ ASSETS = ROOT / "assets"
 LOGOS = Path(__file__).resolve().parent / "logos"
 
 W, H = 1180, 610
-INTRO_SECONDS = 2.6
-TRANSITION_SECONDS = 1.2
-LOGO_HOLD_SECONDS = 3.2
-TRAVELLER_COUNT = 600
-HOLD_PARTICLE_COUNT = 1_600
-SEED = 202612
-LOGO_SUFFIXES = {".png", ".webp"}
-PREFERRED_LOGO_ORDER = ("linux", "docker", "aws", "python")
+PARTICLE_COUNT = 600
+HOLD_SECONDS = 2.0
+TRANSITION_SECONDS = 1.0
+SEQUENCE = ("python", "linux", "docker", "aws", "al")
+LABELS = {
+    "python": "Python",
+    "linux": "Linux",
+    "docker": "Docker",
+    "aws": "AWS",
+    "al": "AL",
+}
+
+# Viewport inside left VISUAL.MAP panel where silhouettes sit (leaves room below for label)
+VIEW_CX, VIEW_CY = 244.0, 314.0
+VIEW_SIZE = 286.0
 
 YAML_ROWS = [
     (0, "profile", ""),
@@ -93,244 +99,160 @@ THEMES = {
 }
 
 
-def edge_connected(mask: np.ndarray) -> np.ndarray:
-    """Return true values in ``mask`` that connect to an image edge."""
-    connected = np.zeros(mask.shape, dtype=bool)
-    queue: deque[tuple[int, int]] = deque()
-    height, width = mask.shape
-    for x in range(width):
-        queue.extend(((0, x), (height - 1, x)))
-    for y in range(height):
-        queue.extend(((y, 0), (y, width - 1)))
-    while queue:
-        y, x = queue.popleft()
-        if connected[y, x] or not mask[y, x]:
-            continue
-        connected[y, x] = True
-        for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
-            if 0 <= ny < height and 0 <= nx < width:
-                queue.append((ny, nx))
-    return connected
-
-
-def normalize_logo(image: Image.Image) -> Image.Image:
-    """Centre an icon on a 400x400 transparent canvas."""
-    icon = image.convert("RGBA")
-    alpha = icon.getchannel("A")
-    if alpha.getextrema() == (255, 255):
-        gray = np.asarray(ImageOps.grayscale(icon))
-        background = edge_connected(gray >= 220)
-        visible = ~background
-        visible = (
-            np.asarray(
-                Image.fromarray((visible * 255).astype("uint8")).filter(
-                    ImageFilter.MaxFilter(3)
-                )
-            )
-            > 0
-        )
-        exterior = edge_connected(~visible)
-        icon.putalpha(Image.fromarray(np.where(exterior, 0, 255).astype("uint8")))
-    bbox = icon.getchannel("A").getbbox()
-    if bbox is None:
-        raise ValueError("icon has no visible pixels")
-    icon = icon.crop(bbox)
-    icon.thumbnail((320, 320), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGBA", (400, 400), (0, 0, 0, 0))
-    offset = ((400 - icon.width) // 2, (400 - icon.height) // 2)
-    canvas.alpha_composite(icon, offset)
-    return canvas
-
-
-def load_logo_files() -> dict[str, Image.Image]:
-    """Load PNG and WebP silhouettes supplied in scripts/banner/logos."""
-    loaded: dict[str, Image.Image] = {}
-    for path in sorted(LOGOS.iterdir()):
-        if not path.is_file() or path.suffix.lower() not in LOGO_SUFFIXES:
-            continue
-        name = path.stem.lower()
-        with Image.open(path) as image:
-            loaded[name] = normalize_logo(image)
-    return loaded
-
-
-def make_logos() -> dict[str, Image.Image]:
-    """Load logo silhouettes in a stable animation order."""
-    LOGOS.mkdir(parents=True, exist_ok=True)
-    logos = load_logo_files()
-    if not logos:
-        raise SystemExit(f"No PNG or WebP icons found in {LOGOS.relative_to(ROOT)}")
-    ordered_names = [name for name in PREFERRED_LOGO_ORDER if name in logos]
-    ordered_names.extend(name for name in sorted(logos) if name not in ordered_names)
-    return {name: logos[name] for name in ordered_names}
-
-
 def draw_thick_polyline(
     draw: ImageDraw.ImageDraw,
     pts: list[tuple[float, float]],
     width: int,
     fill: int = 255,
 ) -> None:
-    """Draw a clean mitered/bevel-style polyline with round joint caps."""
+    """Draw a bold polyline with rounded bevel joints."""
     draw.line(pts, fill=fill, width=width, joint="curve")
     r = width / 2.0
     for x, y in pts:
         draw.ellipse((x - r, y - r, x + r, y + r), fill=fill)
 
 
-def monogram_points(rng: np.random.Generator) -> np.ndarray:
-    """Build crisp dot-matrix points from Angelo's exact AL monogram SVG paths.
+def build_al_mask(size: int = 400) -> np.ndarray:
+    """Render Angelo's exact AL monogram (from angelolopez.dev) as a boolean mask."""
+    img = Image.new("L", (size, size), 0)
+    draw = ImageDraw.Draw(img)
 
-    Original angelolopez.dev monogram (viewBox 0 0 112 80):
-        M5 73 35 7h10l29 66M19 47h42M80 7v66h27   (stroke-width 8, bevel)
-    """
-    cw, ch = 300, 340
-    mask = Image.new("L", (cw, ch), 0)
-    draw = ImageDraw.Draw(mask)
-
-    # Scale to sit boldly centered in the 300x340 frame.
-    scale = 2.46
-    ox = (cw - 112 * scale) / 2.0
-    oy = (ch - 80 * scale) / 2.0 - 8.0
+    # Original path viewBox 0 0 112 80:
+    # M5 73 L35 7 L45 7 L74 73  |  M19 47 L61 47  |  M80 7 L80 73 L107 73
+    scale = (size * 0.86) / 102.0
+    ox = (size - 112 * scale) / 2.0
+    oy = (size - 80 * scale) / 2.0
 
     def tx(x: float, y: float) -> tuple[float, float]:
         return (ox + x * scale, oy + y * scale)
 
-    stroke = round(9.4 * scale)
-
-    # Exact strokes of the AL monogram
+    stroke = round(10.5 * scale)
     draw_thick_polyline(draw, [tx(5, 73), tx(35, 7), tx(45, 7), tx(74, 73)], stroke)
     draw_thick_polyline(draw, [tx(19, 47), tx(61, 47)], round(stroke * 0.92))
     draw_thick_polyline(draw, [tx(80, 7), tx(80, 73), tx(107, 73)], stroke)
 
-    # Subtle framing rule under the monogram + crisp corner registration nodes
-    rule_y = int(oy + 88 * scale)
-    draw.rectangle((26, rule_y, cw - 26, rule_y + 3), fill=255)
-    # Subtle outer broken technical ring / ticks for visual balance in the tall frame
-    cx, cy = cw // 2, int(oy + 40 * scale)
-    for angle_deg in range(0, 360, 12):
-        rad = np.deg2rad(angle_deg)
-        # Skip tight horizontal bands so monogram stays cleanly isolated
-        px = int(round(cx + np.cos(rad) * 141))
-        py = int(round(cy + np.sin(rad) * 141))
-        if 8 <= px < cw - 8 and 8 <= py < ch - 8:
-            draw.ellipse((px - 1, py - 1, px + 1, py + 1), fill=255)
-
-    arr = np.asarray(mask)
-
-    # Crisp structured halftone lattice (step 3px) keeps the 1-bit aesthetic sharp
-    # while staying compact in SVG payload (< 450 KB).
-    ys, xs = np.where(arr > 127)
-    grid_mask = ((xs % 3 == 0) & (ys % 3 == 0))
-    gx, gy = xs[grid_mask], ys[grid_mask]
-    # Add dense edge contour points so the AL stroke bevels look razor-sharp
-    # offset coordinates to map 300x340 canvas centered inside clip (49..439, 124..538)
-    frame_ox, frame_oy = 94.0, 161.0
-    points = np.column_stack((frame_ox + gx, frame_oy + gy)).astype(np.float32)
-
-    target_cap = 2600
-    if len(points) > target_cap:
-        points = points[rng.choice(len(points), target_cap, replace=False)]
-    return points
+    return np.asarray(img) > 127
 
 
-def logo_silhouette_points(image: Image.Image) -> np.ndarray:
-    """Return visible logo pixel coordinates mapped into the VISUAL.MAP frame."""
-    alpha = np.asarray(image.getchannel("A"))
-    ys, xs = np.where(alpha > 127)
-    # Map 400x400 canvas into the center of clip (49..439, 124..538) -> center (244, 331)
-    # Scaled to 284x284 inside the 390x414 viewport.
-    return np.column_stack((102.0 + xs * 0.71, 189.0 + ys * 0.71)).astype(np.float32)
+def load_logo_mask(name: str, size: int = 400) -> np.ndarray:
+    """Load PNG silhouette centered on a square boolean mask."""
+    path = LOGOS / f"{name}.png"
+    if not path.exists():
+        raise SystemExit(f"Missing logo PNG: {path}")
+    with Image.open(path) as img:
+        alpha = img.convert("RGBA").getchannel("A")
+        bbox = alpha.getbbox()
+        if not bbox:
+            raise ValueError(f"{path} has no visible pixels")
+        cropped = alpha.crop(bbox)
+        max_dim = int(size * 0.86)
+        cropped.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+        canvas = Image.new("L", (size, size), 0)
+        canvas.paste(cropped, ((size - cropped.width) // 2, (size - cropped.height) // 2))
+        return np.asarray(canvas) > 127
 
 
-def sample_logo_points(
-    image: Image.Image, rng: np.random.Generator, count: int
-) -> np.ndarray:
-    """Sample a well-distributed dot cloud from a logo silhouette."""
-    alpha = np.asarray(image.getchannel("A"))
-    ys, xs = np.where(alpha > 127)
-    if not len(xs):
-        raise ValueError("icon has no visible pixels")
-    # Mild grid preference keeps silhouettes evenly filled and sharp
-    grid_mask = (xs % 2 == 0) & (ys % 2 == 0)
-    if np.count_nonzero(grid_mask) >= count:
-        xs, ys = xs[grid_mask], ys[grid_mask]
-    pts = np.column_stack((102.0 + xs * 0.71, 189.0 + ys * 0.71)).astype(np.float32)
-    chosen = rng.choice(len(pts), count, replace=len(pts) < count)
-    return pts[chosen]
+def sample_uniform_points(mask: np.ndarray, count: int) -> np.ndarray:
+    """Pick `count` evenly spaced points inside a boolean mask mapped to VISUAL.MAP."""
+    size = mask.shape[0]
+    # Binary-search the largest grid step that still produces at least `count` points
+    lo, hi = 1, 24
+    best_step = 1
+    while lo <= hi:
+        mid = (lo + hi) // 2
+        if np.count_nonzero(mask[::mid, ::mid]) >= count:
+            best_step = mid
+            lo = mid + 1
+        else:
+            hi = mid - 1
+
+    ys, xs = np.where(mask[::best_step, ::best_step])
+    ys = ys * best_step
+    xs = xs * best_step
+
+    # Uniformly subsample if grid gave slightly more than `count`
+    order = np.lexsort((xs, ys))
+    xs, ys = xs[order], ys[order]
+    if len(xs) > count:
+        idx = np.linspace(0, len(xs) - 1, count, dtype=int)
+        xs, ys = xs[idx], ys[idx]
+
+    # Map [0..size] centered at (VIEW_CX, VIEW_CY) spanning VIEW_SIZE
+    scale = VIEW_SIZE / float(size)
+    ox = VIEW_CX - VIEW_SIZE / 2.0
+    oy = VIEW_CY - VIEW_SIZE / 2.0
+    pts = np.column_stack((ox + xs * scale, oy + ys * scale))
+    return np.rint(pts).astype(int)
 
 
 def transport(source: np.ndarray, target: np.ndarray) -> np.ndarray:
-    """Order target points by minimum-cost assignment from source points."""
-    rows, cols = linear_sum_assignment(cdist(source, target, metric="sqeuclidean"))
+    """Reorder target points via minimum-cost assignment from source points."""
+    cost = cdist(source.astype(np.float64), target.astype(np.float64), metric="sqeuclidean")
+    rows, cols = linear_sum_assignment(cost)
     ordered = np.empty_like(target)
     ordered[rows] = target[cols]
     return ordered
-
-
-def num(value: float) -> str:
-    return f"{value:.1f}".rstrip("0").rstrip(".")
 
 
 def time_num(value: float) -> str:
     return f"{value:.4f}".rstrip("0").rstrip(".")
 
 
-def particle_path(points: np.ndarray, size: float = 1.6) -> str:
-    """Render independent square particles as one compact SVG path."""
-    integer = np.rint(points).astype(int)
-    unique = sorted({(int(x), int(y)) for x, y in integer}, key=lambda p: (p[1], p[0]))
-    if size <= 1.01:
-        return "".join(f"M{x} {y}h1" for x, y in unique)
-    s = num(size)
-    return "".join(f"M{x} {y}h{s}" for x, y in unique)
+def build_sequence_points() -> list[np.ndarray]:
+    """Sample all 5 figures uniformly and align them in a continuous transport chain."""
+    raw: list[np.ndarray] = []
+    for name in SEQUENCE:
+        mask = build_al_mask() if name == "al" else load_logo_mask(name)
+        raw.append(sample_uniform_points(mask, PARTICLE_COUNT))
+
+    aligned = [raw[0]]
+    for i in range(1, len(raw)):
+        aligned.append(transport(aligned[-1], raw[i]))
+    return aligned
 
 
-def animate_values(points: list[np.ndarray], index: int) -> str:
-    return ";".join(f"{num(p[index, 0])} {num(p[index, 1])}" for p in points)
+def label_opacity_values(index: int, loop_seconds: float) -> tuple[str, str]:
+    """Build SMIL keyTimes/values so figure label shows during its 2 s hold only."""
+    t0 = index * (HOLD_SECONDS + TRANSITION_SECONDS)
+    t1 = t0 + HOLD_SECONDS
+    fade = 0.2
+
+    if index == 0:
+        # Starts visible at t=0, stays on through 2s, fades out, fades back in at end
+        times = [0.0, t1, t1 + fade, loop_seconds - fade, loop_seconds]
+        vals = ["1", "1", "0", "0", "1"]
+    else:
+        times = [0.0, t0 - fade, t0, t1, t1 + fade, loop_seconds]
+        vals = ["0", "0", "1", "1", "0", "0"]
+
+    kt = ";".join(time_num(t / loop_seconds) for t in times)
+    vv = ";".join(vals)
+    return kt, vv
 
 
-def render_svg(
-    theme_name: str,
-    base_points: np.ndarray,
-    logo_points: dict[str, np.ndarray],
-    logo_hold_particles: dict[str, np.ndarray],
-    rng: np.random.Generator,
-) -> str:
+def render_svg(theme_name: str, aligned: list[np.ndarray]) -> str:
     t = THEMES[theme_name]
-    n = min(TRAVELLER_COUNT, len(base_points))
-    source = base_points[rng.choice(len(base_points), n, replace=False)]
+    mono = 'font-family="ui-monospace,SFMono-Regular,Consolas,monospace"'
 
-    targets: list[np.ndarray] = []
-    current = source
-    for _, pts in logo_points.items():
-        current = transport(current, pts[:n])
-        targets.append(current)
+    # Build 11 keyframes over 15 s: [hold, morph] * 5, closing back on figure 0
+    times: list[float] = [0.0]
+    frames: list[np.ndarray] = [aligned[0]]
+    splines: list[str] = []
+    for i in range(len(SEQUENCE)):
+        next_idx = (i + 1) % len(SEQUENCE)
+        times.append(times[-1] + HOLD_SECONDS)
+        frames.append(aligned[i])
+        splines.append("0 0 1 1")
 
-    # Timeline: AL monogram hold -> (morph -> logo hold) * K -> morph back to AL
-    times = [0.0, 2.6]
-    frames = [source, source]
-    for target in targets:
-        times.extend(
-            (
-                times[-1] + TRANSITION_SECONDS,
-                times[-1] + TRANSITION_SECONDS + LOGO_HOLD_SECONDS,
-            )
-        )
-        frames.extend((target, target))
-    times.append(times[-1] + TRANSITION_SECONDS)
-    frames.append(source)
+        times.append(times[-1] + TRANSITION_SECONDS)
+        frames.append(aligned[next_idx])
+        splines.append(".42 0 .58 1")
 
     loop_seconds = times[-1]
-    loop_duration = time_num(loop_seconds)
+    dur = time_num(loop_seconds)
     key_times = ";".join(time_num(v / loop_seconds) for v in times)
-    opacity_values = ";".join(["0", "0"] + ["1"] * (len(frames) - 3) + ["0"])
+    key_splines = ";".join(splines)
 
-    # Base AL monogram fades out cleanly while morphing through logos, then back in
-    base_opacity_seq = ["0.95", "0.95"] + ["0"] * (len(frames) - 3) + ["0.95"]
-    base_opacity_values = ";".join(base_opacity_seq)
-
-    mono = 'font-family="ui-monospace,SFMono-Regular,Consolas,monospace"'
     total_bytes = sum(len(k) + len(v) + 4 for _, k, v in YAML_ROWS)
     line_count = len(YAML_ROWS)
 
@@ -338,13 +260,10 @@ def render_svg(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" aria-labelledby="title-{theme_name} desc-{theme_name}">',
         f'<title id="title-{theme_name}">Angelo López — Live System Profile</title>',
-        f'<desc id="desc-{theme_name}">Animated Vim profile.yml editor with AL monogram particle morphing into Linux, Docker, AWS, and Python silhouettes.</desc>',
+        f'<desc id="desc-{theme_name}">Animated Vim profile.yml editor with 600 particles morphing continuously through Python, Linux, Docker, AWS, and AL.</desc>',
         "<defs>",
         f'<filter id="shadow-{theme_name}" x="-20%" y="-20%" width="140%" height="150%">'
         f'<feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="{t["shadow"]}" flood-opacity=".28"/></filter>',
-        f'<linearGradient id="accent-{theme_name}" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0%" stop-color="{t["bright"]}"/>'
-        f'<stop offset="100%" stop-color="{t["accent"]}"/></linearGradient>',
         f'<pattern id="grid-{theme_name}" width="24" height="24" patternUnits="userSpaceOnUse">'
         f'<path d="M24 0L0 0 0 24" fill="none" stroke="{t["line"]}" stroke-width="0.6" opacity="0.45"/></pattern>',
         '<clipPath id="visualClip"><rect x="49" y="124" width="390" height="414" rx="3"/></clipPath>',
@@ -368,89 +287,33 @@ def render_svg(
         # Corner crosshairs
         f'<path d="M49 141h12M49 141v12M439 141h-12M439 141v12M49 538h12M49 538v-12'
         f'M439 538h-12M439 538v-12" fill="none" stroke="{t["accent"]}" stroke-width="1.3" opacity=".7"/>',
-        '<g clip-path="url(#visualClip)" shape-rendering="crispEdges">',
-        '<g opacity="1">',
+        # Single unified layer of 600 reused particles
+        f'<g clip-path="url(#visualClip)">',
+        f'<g fill="{t["bright"]}">',
     ]
 
-    # Dense AL monogram layer split in subtle bands for crisp drift out/in
-    first_centroid = targets[0].mean(axis=0)
-    band_ids = rng.integers(0, 32, size=len(base_points))
-    noise = rng.normal(0, 4.5, size=(32, 2))
-    for band in range(32):
-        pts = base_points[band_ids == band]
-        if not len(pts):
-            continue
-        centroid = pts.mean(axis=0)
-        delta = (first_centroid - centroid) * 0.22 + noise[band]
-        drift_pos = ["0 0", "0 0", f"{num(delta[0])} {num(delta[1])}", f"{num(delta[0])} {num(delta[1])}"]
-        drift_pos.extend(["0 0"] * (len(frames) - len(drift_pos)))
-        d = particle_path(pts, size=1.8)
+    for i in range(PARTICLE_COUNT):
+        vals = ";".join(f"{f[i, 0]} {f[i, 1]}" for f in frames)
         parts.append(
-            f'<path d="{d}" fill="none" stroke="{t["bright"]}" stroke-width="1.8" opacity=".95">'
-            f'<animateTransform attributeName="transform" type="translate" begin="{INTRO_SECONDS}s" '
-            f'dur="{loop_duration}s" repeatCount="indefinite" calcMode="linear" '
-            f'keyTimes="{key_times}" values="{";".join(drift_pos)}"/>'
-            f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_duration}s" '
-            f'repeatCount="indefinite" keyTimes="{key_times}" '
-            f'values="{base_opacity_values}"/></path>'
+            f'<circle r="1.8">'
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'dur="{dur}s" repeatCount="indefinite" calcMode="spline" '
+            f'keyTimes="{key_times}" keySplines="{key_splines}" values="{vals}"/>'
+            f'</circle>'
         )
 
-    # Optimal-transport travellers
-    for i in range(n):
-        positions = animate_values(frames, i)
-        parts.append(
-            f'<path d="M-.85-.85h1.7v1.7h-1.7z" fill="{t["bright"]}">'
-            f'<animateTransform attributeName="transform" type="translate" begin="{INTRO_SECONDS}s" '
-            f'dur="{loop_duration}s" repeatCount="indefinite" calcMode="linear" '
-            f'keyTimes="{key_times}" values="{positions}"/>'
-            f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_duration}s" '
-            f'repeatCount="indefinite" keyTimes="{key_times}" '
-            f'values="{opacity_values}"/></path>'
-        )
-
-    # Denser hold clouds during each logo hold
-    for index, (name, particles) in enumerate(logo_hold_particles.items()):
-        visible = ["0"] * len(frames)
-        visible[index * 2 + 2] = ".88"
-        visible[index * 2 + 3] = ".88"
-        label_y = 516
-        parts.append(
-            f'<g opacity="0">'
-            f'<path d="{particle_path(particles, size=1.6)}" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/>'
-            f'<text x="244" y="{label_y}" text-anchor="middle" fill="{t["chrome"]}" {mono} font-size="11.5" font-weight="700" letter-spacing="2.2">{name.upper()}</text>'
-            f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_duration}s" '
-            f'repeatCount="indefinite" calcMode="linear" keyTimes="{key_times}" '
-            f'values="{";".join(visible)}"/></g>'
-        )
-
-    # AL caption during AL hold
-    al_label_op = ["0.85", "0.85"] + ["0"] * (len(frames) - 3) + ["0.85"]
-    parts.append(
-        f'<text x="244" y="516" text-anchor="middle" fill="{t["chrome"]}" {mono} font-size="11.5" font-weight="700" letter-spacing="2.2" opacity="0.85">'
-        f'AL · MONOGRAM'
-        f'<animate attributeName="opacity" begin="{INTRO_SECONDS}s" dur="{loop_duration}s" '
-        f'repeatCount="indefinite" keyTimes="{key_times}" values="{";".join(al_label_op)}"/></text>'
-    )
     parts.append("</g>")
 
-    # Brief scattered intro fade-in
-    intro_ids = rng.integers(0, 24, size=len(base_points))
-    order = rng.permutation(24)
-    starts = np.empty(24)
-    starts[order] = np.linspace(0.05, 0.9, 24)
-    for group in range(24):
-        pts = base_points[intro_ids == group]
-        if not len(pts):
-            continue
-        dx, dy = rng.normal(0, 42, 2)
-        b = time_num(float(starts[group]))
+    # Figure name displayed cleanly below the morphing silhouette
+    for idx, name in enumerate(SEQUENCE):
+        kt, vv = label_opacity_values(idx, loop_seconds)
+        init_op = "1" if idx == 0 else "0"
         parts.append(
-            f'<path d="{particle_path(pts, size=1.6)}" fill="none" stroke="{t["chrome"]}" stroke-width="1.6" opacity="0">'
-            f'<animateTransform attributeName="transform" type="translate" begin="{b}s" dur="1.15s" '
-            f'values="{num(dx)} {num(dy)};0 0" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1" fill="freeze"/>'
-            f'<animate attributeName="opacity" begin="{b}s" dur="0.25s" values="0;0.9" fill="freeze"/>'
-            f'<animate attributeName="opacity" begin="{time_num(INTRO_SECONDS - 0.15)}s" dur="0.15s" values="0.9;0" fill="freeze"/>'
-            "</path>"
+            f'<text x="244" y="514" text-anchor="middle" fill="{t["chrome"]}" {mono} '
+            f'font-size="13" font-weight="700" letter-spacing="1.8" opacity="{init_op}">'
+            f'{LABELS[name]}'
+            f'<animate attributeName="opacity" dur="{dur}s" repeatCount="indefinite" '
+            f'keyTimes="{kt}" values="{vv}"/></text>'
         )
 
     parts.extend(
@@ -458,8 +321,8 @@ def render_svg(
             "</g>",
             # Bottom left frame telemetry
             f'<text x="58" y="551" fill="{t["muted"]}" {mono} font-size="10">'
-            f'PTS {len(base_points):05d} · AL → LINUX · DOCKER · AWS · PYTHON</text>',
-            # Right Vim YAML panel
+            f'PTS {PARTICLE_COUNT:05d} · PYTHON → LINUX → DOCKER → AWS → AL</text>',
+            # Right Vim YAML panel (preserved unchanged)
             f'<rect x="474" y="88" width="672" height="472" rx="6" fill="{t["panel2"]}" stroke="{t["line"]}"/>',
             f'<path d="M474 124H1146" stroke="{t["line"]}"/>',
             f'<text x="490" y="111" fill="{t["chrome"]}" {mono} font-size="13" font-weight="700" letter-spacing=".5">profile.yml</text>',
@@ -484,20 +347,15 @@ def render_svg(
 
         parts.extend(
             [
-                f'<text x="506" y="{num(row_y)}" text-anchor="end" fill="{t["muted"]}" opacity=".45" {mono} font-size="13">{line_num}</text>',
-                f'<text x="{num(text_x)}" y="{num(row_y)}" {mono} font-size="13">{content}</text>',
+                f'<text x="506" y="{row_y:.1f}" text-anchor="end" fill="{t["muted"]}" opacity=".45" {mono} font-size="13">{line_num}</text>',
+                f'<text x="{text_x:.1f}" y="{row_y:.1f}" {mono} font-size="13">{content}</text>',
             ]
         )
         row_y += 21.5
 
-    # Footnote inside Vim buffer for * learning marker
-    parts.append(
-        f'<text x="524" y="514" fill="{t["muted"]}" {mono} font-size="10.8"># * en aprendizaje activo</text>'
-    )
-
-    # Vim status line at bottom
     parts.extend(
         [
+            f'<text x="524" y="514" fill="{t["muted"]}" {mono} font-size="10.8"># * en aprendizaje activo</text>',
             f'<path d="M474 526H1146" stroke="{t["line"]}"/>',
             f'<path d="M475 527h670v27a5 5 0 0 1-5 5h-660a5 5 0 0 1-5-5z" fill="{t["panel"]}"/>',
             f'<rect x="485" y="533" width="72" height="20" rx="3" fill="{t["accent"]}"/>',
@@ -513,32 +371,17 @@ def render_svg(
 
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
-    logos = make_logos()
-
-    for index, theme in enumerate(THEMES):
-        rng_base = np.random.default_rng(SEED + index)
-        base_points = monogram_points(rng_base)
-
-        rng = np.random.default_rng(SEED + 100 + index)
-        sampled = {
-            name: sample_logo_points(image, rng, TRAVELLER_COUNT)
-            for name, image in logos.items()
-        }
-        hold_particles = {
-            name: sample_logo_points(image, rng, HOLD_PARTICLE_COUNT)
-            for name, image in logos.items()
-        }
-        svg = render_svg(theme, base_points, sampled, hold_particles, rng)
+    aligned = build_sequence_points()
+    for theme in THEMES:
+        svg = render_svg(theme, aligned)
         output = ASSETS / f"banner-{theme}.svg"
         output.write_text(svg, encoding="utf-8")
         byte_size = output.stat().st_size
         print(
             f"{output.relative_to(ROOT)}: {byte_size:,} bytes "
-            f"({byte_size / 1024:.1f} KiB), {len(base_points):,} AL dots, "
-            f"{TRAVELLER_COUNT} travellers"
+            f"({byte_size / 1024:.1f} KiB), {PARTICLE_COUNT} reused particles"
         )
-
-    print(f"animation sequence: AL -> {' -> '.join(logos)} -> AL")
+    print(f"sequence: {' -> '.join(LABELS[s] for s in SEQUENCE)} -> {LABELS[SEQUENCE[0]]} (15s loop)")
 
 
 if __name__ == "__main__":

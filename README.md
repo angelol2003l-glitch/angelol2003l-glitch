@@ -92,6 +92,14 @@
 
 ---
 
+## `$ ip route --failover`
+
+<p align="center">
+  <img src="assets/failover.svg" width="830" alt="Animación de failover de red: ruta principal R1-R2-R5 y respaldo R1-R3-R4-R5">
+</p>
+
+---
+
 ## `$ net-telemetry --radars`
 
 <p align="center">

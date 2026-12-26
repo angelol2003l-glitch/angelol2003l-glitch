@@ -1,0 +1,307 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 320" width="830" height="320" role="img" aria-labelledby="fo-title fo-desc">
+  <title id="fo-title">Topology failover illustration (R1 to R5)</title>
+  <desc id="fo-desc">Five-router topology showing primary path R1-R2-R5, link down on R2-R5, rerouted traffic over backup path R1-R3-R4-R5, and recovery.</desc>
+  <style>
+    .title { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; fill: #e6edf3; font-weight: 600; }
+    .label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; fill: #8b949e; }
+    .node-label { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; fill: #e6edf3; font-weight: 700; }
+    .status-down { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; fill: #f85149; font-weight: 700; opacity: 0; animation: show-down 8s linear infinite; }
+    .status-rerouted { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; fill: #10b981; font-weight: 700; opacity: 0; animation: show-rerouted 8s linear infinite; }
+
+    .link-p1 { stroke: #10b981; stroke-width: 2; stroke-linecap: round; animation: link-p1 8s linear infinite; }
+    .link-p2 { stroke: #10b981; stroke-width: 2; stroke-linecap: round; animation: link-p2 8s linear infinite; }
+    .link-backup { stroke: #30363d; stroke-width: 1.8; stroke-linecap: round; animation: link-backup 8s linear infinite; }
+    .fail-mark { stroke: #f85149; stroke-width: 2.2; stroke-linecap: round; opacity: 0; animation: show-fail 8s linear infinite; }
+
+    .node-body { fill: #161b22; stroke-width: 1.8; }
+    .node-end { stroke: #10b981; }
+    .node-p { stroke: #10b981; animation: ring-p 8s linear infinite; }
+    .node-b { stroke: #30363d; animation: ring-b 8s linear infinite; }
+
+    .pkt { fill: #10b981; opacity: 0; }
+    .pkt-p0 { animation: pkt-p0 8s linear infinite; }
+    .pkt-p1 { animation: pkt-p1 8s linear infinite; }
+    .pkt-p2 { animation: pkt-p2 8s linear infinite; }
+    .pkt-b0 { animation: pkt-b0 8s linear infinite; }
+    .pkt-b1 { animation: pkt-b1 8s linear infinite; }
+    .pkt-b2 { animation: pkt-b2 8s linear infinite; }
+
+    @keyframes link-p1 {
+      0%, 37% { stroke: #10b981; stroke-width: 2; }
+      39%, 87% { stroke: #30363d; stroke-width: 1.6; }
+      89%, 100% { stroke: #10b981; stroke-width: 2; }
+    }
+    @keyframes link-p2 {
+      0%, 37% { stroke: #10b981; stroke-width: 2; stroke-dasharray: none; }
+      37.5%, 87% { stroke: #f85149; stroke-width: 2; stroke-dasharray: 6 5; }
+      88.5%, 100% { stroke: #10b981; stroke-width: 2; stroke-dasharray: none; }
+    }
+    @keyframes link-backup {
+      0%, 49% { stroke: #30363d; stroke-width: 1.6; }
+      50%, 87% { stroke: #10b981; stroke-width: 2; }
+      89%, 100% { stroke: #30363d; stroke-width: 1.6; }
+    }
+    @keyframes show-fail {
+      0%, 37% { opacity: 0; }
+      37.5%, 86.5% { opacity: 1; }
+      88.5%, 100% { opacity: 0; }
+    }
+    @keyframes show-down {
+      0%, 37% { opacity: 0; }
+      38%, 49.5% { opacity: 1; }
+      50.5%, 100% { opacity: 0; }
+    }
+    @keyframes show-rerouted {
+      0%, 49.5% { opacity: 0; }
+      50.5%, 87% { opacity: 1; }
+      88.5%, 100% { opacity: 0; }
+    }
+    @keyframes ring-p {
+      0%, 37% { stroke: #10b981; }
+      37.5%, 87% { stroke: #f85149; }
+      88.5%, 100% { stroke: #10b981; }
+    }
+    @keyframes ring-b {
+      0%, 49% { stroke: #30363d; }
+      50%, 87% { stroke: #10b981; }
+      89%, 100% { stroke: #30363d; }
+    }
+
+        @keyframes pkt-p0 {
+      0% { transform: translate(115px, 162px); opacity: 0; }
+      0.875% { transform: translate(157px, 150.2px); opacity: 1; }
+      6.25% { transform: translate(415px, 78px); opacity: 1; }
+      11.625% { transform: translate(673px, 150.2px); opacity: 1; }
+      12.375% { transform: translate(709px, 160.3px); opacity: 0; }
+      12.45% { transform: translate(115px, 162px); opacity: 0; }
+      12.5% { transform: translate(115px, 162px); opacity: 0; }
+      13.375% { transform: translate(157px, 150.2px); opacity: 1; }
+      18.75% { transform: translate(415px, 78px); opacity: 1; }
+      24.125% { transform: translate(673px, 150.2px); opacity: 1; }
+      24.875% { transform: translate(709px, 160.3px); opacity: 0; }
+      24.95% { transform: translate(115px, 162px); opacity: 0; }
+      25% { transform: translate(115px, 162px); opacity: 0; }
+      25.875% { transform: translate(157px, 150.2px); opacity: 1; }
+      31.25% { transform: translate(415px, 78px); opacity: 1; }
+      36.25% { transform: translate(655px, 145.2px); opacity: 1; }
+      36.625% { transform: translate(673px, 150.2px); opacity: 0.7; }
+      37.375% { transform: translate(709px, 160.3px); opacity: 0; }
+      37.45% { transform: translate(115px, 162px); opacity: 0; }
+      37.5% { transform: translate(115px, 162px); opacity: 0; }
+      37.55% { transform: translate(115px, 162px); opacity: 0; }
+      87.45% { transform: translate(115px, 162px); opacity: 0; }
+      87.5% { transform: translate(115px, 162px); opacity: 0; }
+      88.375% { transform: translate(157px, 150.2px); opacity: 0.7; }
+      88.75% { transform: translate(175px, 145.2px); opacity: 1; }
+      93.75% { transform: translate(415px, 78px); opacity: 1; }
+      99.125% { transform: translate(673px, 150.2px); opacity: 1; }
+      99.875% { transform: translate(709px, 160.3px); opacity: 0; }
+      99.95% { transform: translate(115px, 162px); opacity: 0; }
+      100% { transform: translate(115px, 162px); opacity: 0; }
+    }
+    @keyframes pkt-p1 {
+      0% { transform: translate(315px, 106px); opacity: 1; }
+      2.084% { transform: translate(415px, 78px); opacity: 1; }
+      7.459% { transform: translate(673px, 150.2px); opacity: 1; }
+      8.209% { transform: translate(709px, 160.3px); opacity: 0; }
+      8.284% { transform: translate(115px, 162px); opacity: 0; }
+      8.334% { transform: translate(115px, 162px); opacity: 0; }
+      9.209% { transform: translate(157px, 150.2px); opacity: 1; }
+      14.584% { transform: translate(415px, 78px); opacity: 1; }
+      19.959% { transform: translate(673px, 150.2px); opacity: 1; }
+      20.709% { transform: translate(709px, 160.3px); opacity: 0; }
+      20.784% { transform: translate(115px, 162px); opacity: 0; }
+      20.834% { transform: translate(115px, 162px); opacity: 0; }
+      21.709% { transform: translate(157px, 150.2px); opacity: 1; }
+      27.084% { transform: translate(415px, 78px); opacity: 1; }
+      32.459% { transform: translate(673px, 150.2px); opacity: 1; }
+      33.209% { transform: translate(709px, 160.3px); opacity: 0; }
+      33.284% { transform: translate(115px, 162px); opacity: 0; }
+      33.334% { transform: translate(115px, 162px); opacity: 0; }
+      34.209% { transform: translate(157px, 150.2px); opacity: 1; }
+      36.25% { transform: translate(255px, 122.8px); opacity: 1; }
+      37.5% { transform: translate(315px, 106px); opacity: 0; }
+      37.55% { transform: translate(115px, 162px); opacity: 0; }
+      87.45% { transform: translate(115px, 162px); opacity: 0; }
+      87.5% { transform: translate(315px, 106px); opacity: 0; }
+      88.75% { transform: translate(375px, 89.2px); opacity: 1; }
+      89.584% { transform: translate(415px, 78px); opacity: 1; }
+      94.959% { transform: translate(673px, 150.2px); opacity: 1; }
+      95.709% { transform: translate(709px, 160.3px); opacity: 0; }
+      95.784% { transform: translate(115px, 162px); opacity: 0; }
+      95.834% { transform: translate(115px, 162px); opacity: 0; }
+      96.709% { transform: translate(157px, 150.2px); opacity: 1; }
+      100% { transform: translate(315px, 106px); opacity: 1; }
+    }
+    @keyframes pkt-p2 {
+      0% { transform: translate(515px, 106px); opacity: 1; }
+      3.291% { transform: translate(673px, 150.2px); opacity: 1; }
+      4.041% { transform: translate(709px, 160.3px); opacity: 0; }
+      4.116% { transform: translate(115px, 162px); opacity: 0; }
+      4.166% { transform: translate(115px, 162px); opacity: 0; }
+      5.041% { transform: translate(157px, 150.2px); opacity: 1; }
+      10.416% { transform: translate(415px, 78px); opacity: 1; }
+      15.791% { transform: translate(673px, 150.2px); opacity: 1; }
+      16.541% { transform: translate(709px, 160.3px); opacity: 0; }
+      16.616% { transform: translate(115px, 162px); opacity: 0; }
+      16.666% { transform: translate(115px, 162px); opacity: 0; }
+      17.541% { transform: translate(157px, 150.2px); opacity: 1; }
+      22.916% { transform: translate(415px, 78px); opacity: 1; }
+      28.291% { transform: translate(673px, 150.2px); opacity: 1; }
+      29.041% { transform: translate(709px, 160.3px); opacity: 0; }
+      29.116% { transform: translate(115px, 162px); opacity: 0; }
+      29.166% { transform: translate(115px, 162px); opacity: 0; }
+      30.041% { transform: translate(157px, 150.2px); opacity: 1; }
+      35.416% { transform: translate(415px, 78px); opacity: 1; }
+      36.25% { transform: translate(455px, 89.2px); opacity: 1; }
+      37.5% { transform: translate(515px, 106px); opacity: 0; }
+      37.55% { transform: translate(115px, 162px); opacity: 0; }
+      87.45% { transform: translate(115px, 162px); opacity: 0; }
+      87.5% { transform: translate(515px, 106px); opacity: 0; }
+      88.75% { transform: translate(575px, 122.8px); opacity: 1; }
+      90.791% { transform: translate(673px, 150.2px); opacity: 1; }
+      91.541% { transform: translate(709px, 160.3px); opacity: 0; }
+      91.616% { transform: translate(115px, 162px); opacity: 0; }
+      91.666% { transform: translate(115px, 162px); opacity: 0; }
+      92.541% { transform: translate(157px, 150.2px); opacity: 1; }
+      97.916% { transform: translate(415px, 78px); opacity: 1; }
+      100% { transform: translate(515px, 106px); opacity: 1; }
+    }
+        @keyframes pkt-b0 {
+      0% { transform: translate(115px, 162px); opacity: 0; }
+      49.95% { transform: translate(115px, 162px); opacity: 0; }
+      50% { transform: translate(520.2px, 243.8px); opacity: 0; }
+      51.25% { transform: translate(559.2px, 227.5px); opacity: 1; }
+      54.937% { transform: translate(674.1px, 179.2px); opacity: 1; }
+      56.063% { transform: translate(709.2px, 164.5px); opacity: 0; }
+      56.137% { transform: translate(115px, 162px); opacity: 0; }
+      56.25% { transform: translate(115px, 162px); opacity: 0; }
+      57.563% { transform: translate(155.9px, 179.2px); opacity: 1; }
+      62.667% { transform: translate(315px, 246px); opacity: 1; }
+      68.582% { transform: translate(515px, 246px); opacity: 1; }
+      73.688% { transform: translate(674.1px, 179.2px); opacity: 1; }
+      74.812% { transform: translate(709.2px, 164.5px); opacity: 0; }
+      74.887% { transform: translate(115px, 162px); opacity: 0; }
+      75% { transform: translate(115px, 162px); opacity: 0; }
+      76.312% { transform: translate(155.9px, 179.2px); opacity: 1; }
+      81.418% { transform: translate(315px, 246px); opacity: 1; }
+      86.25% { transform: translate(478.4px, 246px); opacity: 1; }
+      87.332% { transform: translate(515px, 246px); opacity: 0.13; }
+      87.5% { transform: translate(520.2px, 243.8px); opacity: 0; }
+      87.55% { transform: translate(115px, 162px); opacity: 0; }
+      100% { transform: translate(115px, 162px); opacity: 0; }
+    }
+    @keyframes pkt-b1 {
+      0% { transform: translate(115px, 162px); opacity: 0; }
+      49.95% { transform: translate(115px, 162px); opacity: 0; }
+      50% { transform: translate(115px, 162px); opacity: 0; }
+      51.25% { transform: translate(154px, 178.4px); opacity: 0.95; }
+      51.313% { transform: translate(155.9px, 179.2px); opacity: 1; }
+      56.417% { transform: translate(315px, 246px); opacity: 1; }
+      62.333% { transform: translate(515px, 246px); opacity: 1; }
+      67.438% { transform: translate(674.1px, 179.2px); opacity: 1; }
+      68.562% { transform: translate(709.2px, 164.5px); opacity: 0; }
+      68.637% { transform: translate(115px, 162px); opacity: 0; }
+      68.75% { transform: translate(115px, 162px); opacity: 0; }
+      70.062% { transform: translate(155.9px, 179.2px); opacity: 1; }
+      75.168% { transform: translate(315px, 246px); opacity: 1; }
+      81.082% { transform: translate(515px, 246px); opacity: 1; }
+      86.188% { transform: translate(674.1px, 179.2px); opacity: 1; }
+      86.25% { transform: translate(676px, 178.4px); opacity: 0.95; }
+      87.312% { transform: translate(709.2px, 164.5px); opacity: 0; }
+      87.387% { transform: translate(115px, 162px); opacity: 0; }
+      87.5% { transform: translate(115px, 162px); opacity: 0; }
+      87.55% { transform: translate(115px, 162px); opacity: 0; }
+      100% { transform: translate(115px, 162px); opacity: 0; }
+    }
+    @keyframes pkt-b2 {
+      0% { transform: translate(115px, 162px); opacity: 0; }
+      49.95% { transform: translate(115px, 162px); opacity: 0; }
+      50% { transform: translate(309.8px, 243.8px); opacity: 0; }
+      50.167% { transform: translate(315px, 246px); opacity: 0.13; }
+      51.25% { transform: translate(351.6px, 246px); opacity: 1; }
+      56.083% { transform: translate(515px, 246px); opacity: 1; }
+      61.187% { transform: translate(674.1px, 179.2px); opacity: 1; }
+      62.313% { transform: translate(709.2px, 164.5px); opacity: 0; }
+      62.387% { transform: translate(115px, 162px); opacity: 0; }
+      62.5% { transform: translate(115px, 162px); opacity: 0; }
+      63.813% { transform: translate(155.9px, 179.2px); opacity: 1; }
+      68.918% { transform: translate(315px, 246px); opacity: 1; }
+      74.832% { transform: translate(515px, 246px); opacity: 1; }
+      79.938% { transform: translate(674.1px, 179.2px); opacity: 1; }
+      81.062% { transform: translate(709.2px, 164.5px); opacity: 0; }
+      81.137% { transform: translate(115px, 162px); opacity: 0; }
+      81.25% { transform: translate(115px, 162px); opacity: 0; }
+      82.562% { transform: translate(155.9px, 179.2px); opacity: 1; }
+      86.25% { transform: translate(270.8px, 227.5px); opacity: 1; }
+      87.5% { transform: translate(309.8px, 243.8px); opacity: 0; }
+      87.55% { transform: translate(115px, 162px); opacity: 0; }
+      100% { transform: translate(115px, 162px); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link-p1, .link-p2, .link-backup, .fail-mark,
+      .status-down, .status-rerouted, .node-p, .node-b, .pkt {
+        animation: none !important;
+      }
+      .link-p1, .link-p2 { stroke: #10b981; stroke-width: 2; stroke-dasharray: none; }
+      .link-backup { stroke: #30363d; stroke-width: 1.6; }
+      .node-p { stroke: #10b981; }
+      .node-b { stroke: #30363d; }
+      .fail-mark, .status-down, .status-rerouted, .pkt { opacity: 0 !important; }
+    }
+    </style>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="829" height="319" rx="10" fill="#0d1117" stroke="#21262d" stroke-width="1"/>
+
+  <!-- Minimal header -->
+  <text x="24" y="30" class="title">failover · R1 → R5</text>
+
+  <!-- Route labels -->
+  <text x="245" y="96" text-anchor="middle" class="label">primary</text>
+  <text x="415" y="290" text-anchor="middle" class="label">backup</text>
+
+  <!-- Primary links -->
+  <line x1="115" y1="162" x2="415" y2="78" class="link-p1"/>
+  <line x1="415" y1="78" x2="715" y2="162" class="link-p2"/>
+
+  <!-- Backup links -->
+  <line x1="115" y1="162" x2="315" y2="246" class="link-backup"/>
+  <line x1="315" y1="246" x2="515" y2="246" class="link-backup"/>
+  <line x1="515" y1="246" x2="715" y2="162" class="link-backup"/>
+
+  <!-- Link failure marker on R2-R5 -->
+  <g class="fail-mark">
+    <line x1="556" y1="111" x2="574" y2="129"/>
+    <line x1="574" y1="111" x2="556" y2="129"/>
+  </g>
+
+  <!-- Packet dots (drawn behind router circles so they emerge cleanly) -->
+  <circle cx="0" cy="0" r="4.5" class="pkt pkt-p0"/>
+  <circle cx="0" cy="0" r="4.5" class="pkt pkt-p1"/>
+  <circle cx="0" cy="0" r="4.5" class="pkt pkt-p2"/>
+  <circle cx="0" cy="0" r="4.5" class="pkt pkt-b0"/>
+  <circle cx="0" cy="0" r="4.5" class="pkt pkt-b1"/>
+  <circle cx="0" cy="0" r="4.5" class="pkt pkt-b2"/>
+
+  <!-- Routers -->
+  <circle cx="115" cy="162" r="24" class="node-body node-end"/>
+  <text x="115" y="167" text-anchor="middle" class="node-label">R1</text>
+  <circle cx="415" cy="78" r="24" class="node-body node-p"/>
+  <text x="415" y="83" text-anchor="middle" class="node-label">R2</text>
+  <circle cx="315" cy="246" r="24" class="node-body node-b"/>
+  <text x="315" y="251" text-anchor="middle" class="node-label">R3</text>
+  <circle cx="515" cy="246" r="24" class="node-body node-b"/>
+  <text x="515" y="251" text-anchor="middle" class="node-label">R4</text>
+  <circle cx="715" cy="162" r="24" class="node-body node-end"/>
+  <text x="715" y="167" text-anchor="middle" class="node-label">R5</text>
+
+  <!-- Endpoint annotations -->
+  <text x="115" y="206" text-anchor="middle" class="label">origin</text>
+  <text x="715" y="206" text-anchor="middle" class="label">dest</text>
+
+  <!-- State callouts -->
+  <text x="415" y="168" text-anchor="middle" class="status-down">link down</text>
+  <text x="415" y="168" text-anchor="middle" class="status-rerouted">rerouted</text>
+</svg>
