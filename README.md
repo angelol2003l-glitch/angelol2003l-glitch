@@ -8,14 +8,6 @@
     <img src="assets/banner-dark.svg" width="960" alt="Perfil IT Infrastructure, Cloud & Network Engineering de Angelo López">
   </picture>
 </a>
-<a href="https://angelolopez.dev/es">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=24&amp;duration=2600&amp;pause=900&amp;color=22D3EE&amp;center=true&amp;vCenter=true&amp;width=900&amp;height=42&amp;lines=Angelo+L%C3%B3pez+%E2%80%94+IT+Infra%2C+Cloud+%26+Network+Engineering;Networking+%E2%80%A2+Cloud+%E2%80%A2+DevOps+%E2%80%A2+Observability;Telecom+Engineering+%40+UNMSM+%C2%B7+Lima%2C+Per%C3%BA;Dise%C3%B1ando+laboratorios+reproducibles%2C+redes+y+automatizaci%C3%B3n">
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=24&amp;duration=2600&amp;pause=900&amp;color=0E7490&amp;center=true&amp;vCenter=true&amp;width=900&amp;height=42&amp;lines=Angelo+L%C3%B3pez+%E2%80%94+IT+Infra%2C+Cloud+%26+Network+Engineering;Networking+%E2%80%A2+Cloud+%E2%80%A2+DevOps+%E2%80%A2+Observability;Telecom+Engineering+%40+UNMSM+%C2%B7+Lima%2C+Per%C3%BA;Dise%C3%B1ando+laboratorios+reproducibles%2C+redes+y+automatizaci%C3%B3n">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=24&amp;duration=2600&amp;pause=900&amp;color=22D3EE&amp;center=true&amp;vCenter=true&amp;width=900&amp;height=42&amp;lines=Angelo+L%C3%B3pez+%E2%80%94+IT+Infra%2C+Cloud+%26+Network+Engineering;Networking+%E2%80%A2+Cloud+%E2%80%A2+DevOps+%E2%80%A2+Observability;Telecom+Engineering+%40+UNMSM+%C2%B7+Lima%2C+Per%C3%BA;Dise%C3%B1ando+laboratorios+reproducibles%2C+redes+y+automatizaci%C3%B3n" alt="Banner animado con el perfil técnico de Angelo López">
-  </picture>
-</a>
-
 </div>
 
 <!-- PROJECTS_SLOT: $ ls projects/ -->
