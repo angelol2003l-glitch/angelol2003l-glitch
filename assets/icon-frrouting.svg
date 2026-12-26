@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="FRRouting">
-  <rect x="1" y="1" width="46" height="46" rx="10" fill="#1C1C1E" stroke="#3E3E42" stroke-width="1.5"/>
-  <circle cx="24" cy="24" r="13" fill="none" stroke="#10B981" stroke-width="2" opacity="0.9"/>
-  <circle cx="24" cy="24" r="3" fill="#34D399"/>
-  <!-- Incoming/outgoing routing arrows (OSPF/BGP) -->
-  <path d="M24 14v5M21 17l3-3 3 3" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M24 34v-5M21 31l3 3 3-3" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14 24h5M17 21l-3 3 3 3" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M34 24h-5M31 21l3 3-3 3" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none" role="img" aria-label="FRRouting">
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <circle cx="128" cy="128" r="76" stroke="#22D3EE" stroke-width="12" opacity="0.92"/>
+  <circle cx="128" cy="128" r="16" fill="#FBBF24"/>
+  <path d="M128 68v30M108 88l20-20 20 20" stroke="#22D3EE" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 188v-30M108 168l20 20 20-20" stroke="#22D3EE" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M68 128h30M88 108l-20 20 20 20" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 128h-30M168 108l20 20-20 20" stroke="#38BDF8" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
