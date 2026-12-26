@@ -1,0 +1,12 @@
+{
+  "title": "Infrastructure & DevOps Radar",
+  "_comment": "Self-rated, 0-100. Edit these and the Radars workflow redraws the SVG.",
+  "axes": [
+    { "label": "Networking & Routing", "value": 86 },
+    { "label": "Linux & IT Infra", "value": 82 },
+    { "label": "Docker & CI/CD", "value": 78 },
+    { "label": "Observability", "value": 80 },
+    { "label": "Cloud (AWS)", "value": 72 },
+    { "label": "Automation & IaC", "value": 76 }
+  ]
+}

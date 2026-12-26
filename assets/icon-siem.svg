@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="SIEM &amp; Security">
+  <rect x="1" y="1" width="46" height="46" rx="10" fill="#1C1C1E" stroke="#3E3E42" stroke-width="1.5"/>
+  <!-- Shield -->
+  <path d="M24 10l12 4.5v8.8c0 7.6-5.2 12.6-12 14.7-6.8-2.1-12-7.1-12-14.7v-8.8L24 10Z" fill="#151517" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Radar rings inside shield -->
+  <circle cx="24" cy="23.5" r="6" fill="none" stroke="#34D399" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+  <path d="M24 23.5l4-4" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="24" cy="23.5" r="2" fill="#34D399"/>
+</svg>

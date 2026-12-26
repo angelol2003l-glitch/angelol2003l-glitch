@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-labelledby="title-light desc-light">
+  <title id="title-light">Angelo López — IT Infrastructure, Cloud &amp; Network Engineering</title>
+  <desc id="desc-light">Terminal card showing Angelo López's profile, UNMSM and IEEE AP-S background, technical focus, and an RF/telemetry oscilloscope runtime panel.</desc>
+  <defs>
+    <linearGradient id="whoami-border-light" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.65"/>
+    </linearGradient>
+    <filter id="whoami-glow-light" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="scope-clip-light">
+      <rect x="669" y="132" width="244" height="136" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer shell -->
+  <rect width="960" height="390" rx="18" fill="#FFFFFF"/>
+  <rect x="9" y="9" width="942" height="372" rx="13" fill="none" stroke="url(#whoami-border-light)" stroke-width="1.8"/>
+
+  <!-- Top chrome -->
+  <circle cx="35" cy="35" r="5" fill="#FF5F57"/>
+  <circle cx="54" cy="35" r="5" fill="#FEBC2E"/>
+  <circle cx="73" cy="35" r="5" fill="#10B981"/>
+  <text x="98" y="40" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">angelol2003l-glitch  ·  profile shell  ·  online</text>
+  <text x="928" y="40" text-anchor="end" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">● NOC READY</text>
+  <path d="M29 58H931" stroke="#E5E7EB" stroke-width="1.2"/>
+
+  <!-- Left panel: whoami -->
+  <rect x="29" y="78" width="594" height="276" rx="10" fill="#F9FAFB" stroke="#059669" stroke-width="1.3" stroke-opacity="0.7"/>
+  <text x="48" y="110" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19" font-weight="700">❯ whoami</text>
+  <text x="48" y="142" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17.5" font-weight="600">angelo_lópez</text>
+  <text x="184" y="142" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">—</text>
+  <text x="206" y="142" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.2">IT Infra, Cloud &amp; Network Eng.</text>
+
+  <path d="M48 162H604" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="48" y="191" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">context:</text>
+  <text x="148" y="191" fill="#374151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">Lima, Perú · UNMSM (Telecom · 8vo ciclo)</text>
+
+  <text x="48" y="218" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">role:</text>
+  <text x="148" y="218" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">Director de Proyectos · IEEE AP-S UNMSM</text>
+
+  <text x="48" y="245" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.5">mission:</text>
+  <text x="148" y="245" fill="#475569" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15.2">construir redes e infra confiables y auto.</text>
+
+  <text x="48" y="280" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18.5" font-weight="700">❯ ls expertise/</text>
+  <text x="48" y="309" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600">networking/</text>
+  <text x="192" y="309" fill="#374151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.8">OSPF · eBGP · BFD · Containerlab · SDN*</text>
+  <text x="48" y="335" fill="#059669" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="600">cloud-devops/</text>
+  <text x="192" y="335" fill="#374151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.8">AWS · Linux · Docker · CI/CD · Observability</text>
+
+  <!-- Right panel: signal runtime (RF / Telemetry Oscilloscope) -->
+  <rect x="651" y="78" width="280" height="276" rx="10" fill="#F9FAFB" stroke="#059669" stroke-width="1.3" stroke-opacity="0.7"/>
+  <text x="671" y="109" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">signal runtime</text>
+  <circle cx="905" cy="103" r="4" fill="#059669">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Oscilloscope viewport -->
+  <rect x="669" y="132" width="244" height="136" rx="6" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1"/>
+  <line x1="709.7" y1="132" x2="709.7" y2="268" stroke="#E5E7EB" stroke-width="1"/><line x1="750.3" y1="132" x2="750.3" y2="268" stroke="#E5E7EB" stroke-width="1"/><line x1="791.0" y1="132" x2="791.0" y2="268" stroke="#CBD5E1" stroke-width="1"/><line x1="831.7" y1="132" x2="831.7" y2="268" stroke="#E5E7EB" stroke-width="1"/><line x1="872.3" y1="132" x2="872.3" y2="268" stroke="#E5E7EB" stroke-width="1"/><line x1="669" y1="166.0" x2="913" y2="166.0" stroke="#E5E7EB" stroke-width="1"/><line x1="669" y1="200.0" x2="913" y2="200.0" stroke="#CBD5E1" stroke-width="1"/><line x1="669" y1="234.0" x2="913" y2="234.0" stroke="#E5E7EB" stroke-width="1"/>
+  <path d="M679.2 197.0V203.0M689.3 197.0V203.0M699.5 197.0V203.0M709.7 197.0V203.0M719.8 197.0V203.0M730.0 197.0V203.0M740.2 197.0V203.0M750.3 197.0V203.0M760.5 197.0V203.0M770.7 197.0V203.0M780.8 197.0V203.0M791.0 197.0V203.0M801.2 197.0V203.0M811.3 197.0V203.0M821.5 197.0V203.0M831.7 197.0V203.0M841.8 197.0V203.0M852.0 197.0V203.0M862.2 197.0V203.0M872.3 197.0V203.0M882.5 197.0V203.0M892.7 197.0V203.0M902.8 197.0V203.0" stroke="#CBD5E1" stroke-width="1"/>
+
+  <g clip-path="url(#scope-clip-light)">
+    <!-- Secondary phase wave -->
+    <path d="M669.0 176.8L672.0 175.3L675.1 174.3L678.1 174.0L681.2 174.3L684.2 175.3L687.3 176.8L690.4 179.0L693.4 181.6L696.5 184.7L699.5 188.2L702.5 192.0L705.6 195.9L708.6 200.0L711.7 204.1L714.8 208.0L717.8 211.8L720.9 215.3L723.9 218.4L727.0 221.0L730.0 223.2L733.0 224.7L736.1 225.7L739.1 226.0L742.2 225.7L745.2 224.7L748.3 223.2L751.4 221.0L754.4 218.4L757.5 215.3L760.5 211.8L763.5 208.0L766.6 204.1L769.6 200.0L772.7 195.9L775.8 192.0L778.8 188.2L781.9 184.7L784.9 181.6L788.0 179.0L791.0 176.8L794.0 175.3L797.1 174.3L800.1 174.0L803.2 174.3L806.2 175.3L809.3 176.8L812.4 179.0L815.4 181.6L818.5 184.7L821.5 188.2L824.5 192.0L827.6 195.9L830.6 200.0L833.7 204.1L836.8 208.0L839.8 211.8L842.9 215.3L845.9 218.4L849.0 221.0L852.0 223.2L855.0 224.7L858.1 225.7L861.1 226.0L864.2 225.7L867.2 224.7L870.3 223.2L873.4 221.0L876.4 218.4L879.5 215.3L882.5 211.8L885.5 208.0L888.6 204.1L891.6 200.0L894.7 195.9L897.8 192.0L900.8 188.2L903.9 184.7L906.9 181.6L910.0 179.0L913.0 176.8L916.0 175.3L919.1 174.3L922.2 174.0L925.2 174.3L928.2 175.3L931.3 176.8L934.3 179.0L937.4 181.6L940.5 184.7L943.5 188.2L946.5 192.0L949.6 195.9L952.7 200.0L955.7 204.1L958.8 208.0L961.8 211.8L964.8 215.3L967.9 218.4L971.0 221.0L974.0 223.2L977.0 224.7L980.1 225.7L983.2 226.0L986.2 225.7L989.2 224.7L992.3 223.2L995.3 221.0L998.4 218.4L1001.5 215.3L1004.5 211.8L1007.5 208.0L1010.6 204.1L1013.7 200.0L1016.7 195.9L1019.8 192.0L1022.8 188.2L1025.8 184.7L1028.9 181.6L1032.0 179.0L1035.0 176.8L1038.0 175.3L1041.1 174.3L1044.2 174.0L1047.2 174.3L1050.2 175.3L1053.3 176.8L1056.3 179.0L1059.4 181.6L1062.5 184.7L1065.5 188.2L1068.5 192.0L1071.6 195.9L1074.7 200.0L1077.7 204.1L1080.8 208.0L1083.8 211.8L1086.8 215.3L1089.9 218.4L1093.0 221.0L1096.0 223.2L1099.0 224.7L1102.1 225.7L1105.2 226.0L1108.2 225.7L1111.2 224.7L1114.3 223.2L1117.3 221.0L1120.4 218.4L1123.5 215.3L1126.5 211.8L1129.5 208.0L1132.6 204.1L1135.7 200.0L1138.7 195.9L1141.8 192.0L1144.8 188.2L1147.8 184.7L1150.9 181.6L1154.0 179.0L1157.0 176.8" fill="none" stroke="#475569" stroke-width="1.6" opacity="0.42">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-244 0" dur="10s" repeatCount="indefinite"/>
+    </path>
+    <!-- Modulated envelope carrier -->
+    <path d="M669.0 200.0L671.0 197.9L673.1 195.5L675.1 193.1L677.1 191.0L679.2 189.5L681.2 188.9L683.2 189.5L685.3 191.2L687.3 194.0L689.3 197.9L691.4 202.5L693.4 207.5L695.4 212.5L697.5 217.1L699.5 220.8L701.5 223.3L703.6 224.2L705.6 223.3L707.6 220.7L709.7 216.3L711.7 210.5L713.7 203.5L715.8 195.9L717.8 188.2L719.8 180.9L721.9 174.6L723.9 169.9L725.9 167.0L728.0 166.4L730.0 168.2L732.0 172.3L734.1 178.4L736.1 186.3L738.1 195.5L740.2 205.2L742.2 214.8L744.2 223.6L746.3 231.0L748.3 236.5L750.3 239.5L752.4 239.8L754.4 237.4L756.4 232.3L758.5 224.9L760.5 215.6L762.5 205.2L764.6 194.2L766.6 183.5L768.6 173.7L770.7 165.7L772.7 160.0L774.7 157.0L776.8 156.9L778.8 159.8L780.8 165.5L782.9 173.6L784.9 183.5L786.9 194.6L789.0 206.1L791.0 217.1L793.0 227.0L795.1 235.1L797.1 240.7L799.1 243.5L801.2 243.3L803.2 240.2L805.2 234.3L807.3 226.1L809.3 216.2L811.3 205.3L813.4 194.1L815.4 183.5L817.4 174.1L819.5 166.5L821.5 161.4L823.5 159.0L825.6 159.4L827.6 162.6L829.6 168.3L831.7 176.0L833.7 185.2L835.7 195.2L837.8 205.3L839.8 214.8L841.8 223.0L843.9 229.4L845.9 233.7L847.9 235.5L850.0 234.8L852.0 231.8L854.0 226.7L856.1 220.0L858.1 212.2L860.1 203.9L862.2 195.7L864.2 188.2L866.2 181.8L868.3 177.1L870.3 174.1L872.3 173.1L874.4 174.0L876.4 176.7L878.4 180.8L880.5 185.9L882.5 191.6L884.5 197.4L886.6 202.8L888.6 207.5L890.6 211.2L892.7 213.6L894.7 214.7L896.7 214.5L898.8 213.2L900.8 211.1L902.8 208.3L904.9 205.5L906.9 202.8L908.9 200.7L911.0 199.5L913.0 200.0" fill="none" stroke="#10B981" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.55"/>
+    <!-- Primary emerald RF / telemetry wave -->
+    <path d="M669.0 200.0L671.4 192.5L673.9 185.3L676.3 178.6L678.8 172.6L681.2 167.6L683.6 163.8L686.1 161.3L688.5 160.1L691.0 160.3L693.4 162.0L695.8 164.9L698.3 169.2L700.7 174.5L703.2 180.7L705.6 187.6L708.0 195.0L710.5 202.5L712.9 209.9L715.4 217.0L717.8 223.5L720.2 229.2L722.7 233.8L725.1 237.2L727.6 239.3L730.0 240.0L732.4 239.3L734.9 237.2L737.3 233.8L739.8 229.2L742.2 223.5L744.6 217.0L747.1 209.9L749.5 202.5L752.0 195.0L754.4 187.6L756.8 180.7L759.3 174.5L761.7 169.2L764.2 164.9L766.6 162.0L769.0 160.3L771.5 160.1L773.9 161.3L776.4 163.8L778.8 167.6L781.2 172.6L783.7 178.6L786.1 185.3L788.6 192.5L791.0 200.0L793.4 207.5L795.9 214.7L798.3 221.4L800.8 227.4L803.2 232.4L805.6 236.2L808.1 238.7L810.5 239.9L813.0 239.7L815.4 238.0L817.8 235.1L820.3 230.8L822.7 225.5L825.2 219.3L827.6 212.4L830.0 205.0L832.5 197.5L834.9 190.1L837.4 183.0L839.8 176.5L842.2 170.8L844.7 166.2L847.1 162.8L849.6 160.7L852.0 160.0L854.4 160.7L856.9 162.8L859.3 166.2L861.8 170.8L864.2 176.5L866.6 183.0L869.1 190.1L871.5 197.5L874.0 205.0L876.4 212.4L878.8 219.3L881.3 225.5L883.7 230.8L886.2 235.1L888.6 238.0L891.0 239.7L893.5 239.9L895.9 238.7L898.4 236.2L900.8 232.4L903.2 227.4L905.7 221.4L908.1 214.7L910.6 207.5L913.0 200.0L915.4 192.5L917.9 185.3L920.3 178.6L922.8 172.6L925.2 167.6L927.6 163.8L930.1 161.3L932.5 160.1L935.0 160.3L937.4 162.0L939.8 164.9L942.3 169.2L944.7 174.5L947.2 180.7L949.6 187.6L952.0 195.0L954.5 202.5L956.9 209.9L959.4 217.0L961.8 223.5L964.2 229.2L966.7 233.8L969.1 237.2L971.6 239.3L974.0 240.0L976.4 239.3L978.9 237.2L981.3 233.8L983.8 229.2L986.2 223.5L988.6 217.0L991.1 209.9L993.5 202.5L996.0 195.0L998.4 187.6L1000.8 180.7L1003.3 174.5L1005.7 169.2L1008.2 164.9L1010.6 162.0L1013.0 160.3L1015.5 160.1L1017.9 161.3L1020.4 163.8L1022.8 167.6L1025.2 172.6L1027.7 178.6L1030.1 185.3L1032.6 192.5L1035.0 200.0L1037.4 207.5L1039.9 214.7L1042.3 221.4L1044.8 227.4L1047.2 232.4L1049.6 236.2L1052.1 238.7L1054.5 239.9L1057.0 239.7L1059.4 238.0L1061.8 235.1L1064.3 230.8L1066.7 225.5L1069.2 219.3L1071.6 212.4L1074.0 205.0L1076.5 197.5L1078.9 190.1L1081.4 183.0L1083.8 176.5L1086.2 170.8L1088.7 166.2L1091.1 162.8L1093.6 160.7L1096.0 160.0L1098.4 160.7L1100.9 162.8L1103.3 166.2L1105.8 170.8L1108.2 176.5L1110.6 183.0L1113.1 190.1L1115.5 197.5L1118.0 205.0L1120.4 212.4L1122.8 219.3L1125.3 225.5L1127.7 230.8L1130.2 235.1L1132.6 238.0L1135.0 239.7L1137.5 239.9L1139.9 238.7L1142.4 236.2L1144.8 232.4L1147.2 227.4L1149.7 221.4L1152.1 214.7L1154.6 207.5L1157.0 200.0" fill="none" stroke="#059669" stroke-width="2.4" filter="url(#whoami-glow-light)" opacity="0.95">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-244 0" dur="6.5s" repeatCount="indefinite"/>
+    </path>
+    <!-- Sweep beam -->
+    <line x1="669" y1="132" x2="669" y2="268" stroke="#047857" stroke-width="1.2" opacity="0.35">
+      <animate attributeName="x1" values="669;913;669" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="669;913;669" dur="5.2s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Readout metrics -->
+  <text x="671" y="294" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">CH1 · RF/NET</text>
+  <text x="911" y="294" text-anchor="end" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">SNR +28dB</text>
+  <text x="671" y="313" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">RX/TX · telemetry</text>
+  <text x="911" y="313" text-anchor="end" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">LOCKED</text>
+  <path d="M671 324H911" stroke="#E5E7EB" stroke-width="1"/>
+  <text x="671" y="341" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">status: aprendiendo y construyendo</text>
+</svg>

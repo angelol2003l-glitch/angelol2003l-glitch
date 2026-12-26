@@ -8,3 +8,11 @@ Desktop.ini
 tmp/
 .vscode/
 .idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local preview
+preview.html

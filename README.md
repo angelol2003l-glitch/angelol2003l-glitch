@@ -1,151 +1,136 @@
-<!-- Hero Banner -->
-<p align="center">
+<div align="center">
+
+<!-- LOCAL GRAPHITE + EMERALD NOC BANNER -->
+<a href="https://angelolopez.dev/es">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-a-signature-v2-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-a-signature-v2-light.svg" />
-    <img alt="Angelo López — IT Infrastructure, Cloud & Network Engineering" src="./assets/banners/banner-a-signature-v2-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+    <img src="assets/banner-dark.svg" width="960" alt="Perfil IT Infrastructure, Cloud & Network Engineering de Angelo López">
   </picture>
-</p>
+</a>
 
-<p align="center">
-  <a href="#about-me">About</a> ·
-  <a href="#engineering-domains">Domains</a> ·
-  <a href="#technology-stack">Stack</a> ·
-  <a href="#personal-laboratory">Personal Lab</a> ·
-  <a href="#github-telemetry">Telemetry</a> ·
-  <a href="#education--leadership">Education</a> ·
-  <a href="#connect">Connect</a>
-</p>
+<br>
 
-## About Me
+<a href="https://angelolopez.dev/es">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&amp;weight=700&amp;size=24&amp;duration=2600&amp;pause=900&amp;color=10B981&amp;center=true&amp;vCenter=true&amp;width=900&amp;lines=Angelo+L%C3%B3pez+%E2%80%94+IT+Infra%2C+Cloud+%26+Network+Engineering;Networking+%E2%80%A2+Cloud+%E2%80%A2+DevOps+%E2%80%A2+Observability;Telecom+Engineering+%40+UNMSM+%C2%B7+IEEE+AP-S+Projects;Dise%C3%B1ando+laboratorios+reproducibles%2C+redes+y+automatizaci%C3%B3n" alt="Banner animado con el perfil técnico de Angelo López">
+</a>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/about/about-identity-v2-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/about/about-identity-v2-light.svg" />
-    <img alt="Telecommunications Engineering at UNMSM · Projects & Research at IEEE AP-S · Lima, Peru" src="./assets/about/about-identity-v2-dark.svg" width="100%" />
-  </picture>
-</p>
+<img src="https://komarev.com/ghpvc/?username=angelol2003l-glitch&amp;style=flat&amp;color=10b981&amp;label=profile+views" alt="profile views">
 
-I am **Angelo López**, a Telecommunications Engineering student at **Universidad Nacional Mayor de San Marcos (UNMSM)** in **Lima, Peru**, orienting my career toward **Cloud Computing, DevOps, Network Engineering, IT Infrastructure, Automation, and Cybersecurity**.
-
-I learn by building complete, reproducible lab environments—connecting Layer 2/Layer 3 routing, automated failover, containerization, and observability into cohesive systems. Alongside my academic studies, I volunteer as **Director of Projects and Research** at **IEEE AP-S UNMSM**, helping coordinate technical teams, workshops, and study groups.
-
-## Engineering Domains
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/icons/domains-bento-v2-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/icons/domains-bento-v2-light.svg" />
-    <img alt="Six Engineering Domains: Cloud Computing, Network Engineering, DevOps, IT Infrastructure, Automation & Observability, Cybersecurity" src="./assets/icons/domains-bento-v2-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<details>
-  <summary>Accessible text summary of engineering domains</summary>
-
-| Domain | Scope &amp; Focus |
-| :--- | :--- |
-| **Cloud Computing** | AWS fundamentals, VPC design, compute, storage, IAM, and cloud architecture. |
-| **Network Engineering** | Switching, L3 routing, OSPF, eBGP, BFD, Containerlab, FRRouting, and SDN study. |
-| **DevOps** | Docker containerization, Compose stacks, Git workflows, GitHub Actions, and GitLab CI. |
-| **IT Infrastructure** | Linux &amp; Windows Server administration, virtualization, and troubleshooting. |
-| **Automation &amp; Observability** | Python &amp; Bash scripting, SNMP telemetry, Prometheus, Grafana, and Alertmanager. |
-| **Cybersecurity** | Credential hygiene, secret isolation, segmentation basics, and SIEM study. |
-
-</details>
-
-## Technology Stack
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/icons/stack-system-v2-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/icons/stack-system-v2-light.svg" />
-    <img alt="Technology Stack grouped by domain and distinguished across used in public projects, current knowledge, and currently learning" src="./assets/icons/stack-system-v2-dark.svg" width="100%" />
-  </picture>
-</p>
-
-- **Used in public projects:** Python, Bash/Shell, Linux, Docker, Containerlab, FRRouting (OSPF, eBGP, BFD), Prometheus, Grafana, Git, GitHub Actions.
-- **Current knowledge:** AWS fundamentals (VPC, IAM, Compute, Storage), Windows Server, virtualization &amp; hypervisors.
-- **Currently learning:** Software-Defined Networking (ONOS / Open vSwitch), Terraform / IaC, Kubernetes, and SIEM operations.
-
-## Personal Laboratory
-
-<table>
-  <tr>
-    <td width="44%" align="center">
-      <!-- Future animation replacement slot: swap srcset/src to optimized animated .webp/.gif when ready -->
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/personal-lab/lab-isometric-graphite.webp" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/personal-lab/lab-isometric-original.webp" />
-        <img src="./assets/personal-lab/lab-isometric-graphite.webp" alt="Graphite Personal Lab — 3D isometric workstation with Chibi engineer, dual monitors, network diagram whiteboard, and Benji the white dog" width="340" />
-      </picture>
-    </td>
-    <td width="56%" valign="middle">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="./assets/personal-lab/personal-lab-header-v2-dark.svg" />
-        <source media="(prefers-color-scheme: light)" srcset="./assets/personal-lab/personal-lab-header-v2-light.svg" />
-        <img alt="Graphite Personal Lab · Blender Phase 5.1" src="./assets/personal-lab/personal-lab-header-v2-dark.svg" width="100%" />
-      </picture>
-      <p>
-        An isometric 3D scene from my personal <strong>Graphite Studio</strong> portfolio workspace—featuring dual monitors for infrastructure and network labs, a topology whiteboard, and <strong>Benji</strong> resting beside the desk.
-      </p>
-      <p>
-        <sub><em>Static Phase 5.1 render · Graphite tonal adaptation in dark mode · Original palette in light mode.</em></sub>
-      </p>
-    </td>
-  </tr>
-</table>
-
-## GitHub Telemetry
-
-<!-- FUTURE_GITHUB_ACTIONS_TELEMETRY:START -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry/telemetry-grafana-overview-v2-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry/telemetry-grafana-overview-v2-light.svg" />
-    <img alt="Public GitHub activity snapshot as of 2026-12-14: 7 public repositories (6 original, 1 fork), 27 public contributions in the last 12 months, active since Mar 2026 across 5 active public months" src="./assets/telemetry/telemetry-grafana-overview-v2-dark.svg" width="48%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry/telemetry-grafana-activity-v2-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry/telemetry-grafana-activity-v2-light.svg" />
-    <img alt="Primary repository languages by count (Python 2, Shell 1, Rust 1, TypeScript 1, C++ fork 1) and observed active months in 2026" src="./assets/telemetry/telemetry-grafana-activity-v2-dark.svg" width="48%" />
-  </picture>
-</p>
-<!-- FUTURE_GITHUB_ACTIONS_TELEMETRY:END -->
-
-> *Snapshot verified on **2026-12-14** from public profile data only (private repositories excluded; language chart reflects primary repository counts, not byte percentages).*
-
-## Education &amp; Leadership
-
-- **B.Sc. in Telecommunications Engineering** · `2023 – Present` *(Eighth semester · In progress)*  
-  **Universidad Nacional Mayor de San Marcos (UNMSM)** — Academic training in networking, telecommunications, technology infrastructure, and systems.
-
-- **Director of Projects and Research** · `Present` *(Volunteer Engineering Leadership)*  
-  **IEEE AP-S UNMSM** — Coordinating technical teams, planning and tracking engineering projects, and organizing workshops, labs, and study groups.
-
-<!-- FUTURE_CERTIFICATIONS_SLOT:START -->
-<!-- Add a visible Certifications subsection and verified issuer links here once credentials are earned. -->
-<!-- FUTURE_CERTIFICATIONS_SLOT:END -->
-
-## Connect
-
-<p align="center">
-  <a href="https://github.com/angelol2003l-glitch">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/about/connect-github-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/about/connect-github-light.svg" />
-      <img alt="GitHub — angelol2003l-glitch" src="./assets/about/connect-github-dark.svg" width="218" />
-    </picture>
-  </a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/about/connect-location-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/about/connect-location-light.svg" />
-    <img alt="Location — Lima, Peru" src="./assets/about/connect-location-dark.svg" width="166" />
-  </picture>
-</p>
+</div>
 
 ---
 
-<sub>Visual asset notices and icon licenses: <a href="./THIRD-PARTY-NOTICES.md">THIRD-PARTY-NOTICES.md</a>.</sub>
-<!-- Profile README active -->
+## `$ whoami`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/whoami-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/whoami-light.svg">
+    <img src="assets/whoami-dark.svg" width="960" alt="Terminal con el perfil de Angelo López, UNMSM e IEEE AP-S, y osciloscopio RF/telemetría">
+  </picture>
+</p>
+
+<br>
+
+<div align="center">
+
+## `$ cat tech-stack.yaml`
+
+<table border="1" cellpadding="14" bgcolor="#151517">
+  <thead>
+    <tr>
+      <th colspan="2" align="left"><code>angelol2003l-glitch:~$ cat tech-stack.yaml</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" valign="top"><code>├─ ☁ cloud_infrastructure:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=aws,linux,windows" alt="AWS, Linux y Windows Server"><br>
+        <sub><code>AWS · Linux · Windows Server · Virtualization</code></sub>
+      </td>
+      <td width="50%" valign="top"><code>├─ ⇄ networking_sdn:</code><br><br>
+        <img src="assets/icon-frrouting.svg" height="48" alt="FRRouting">
+        <img src="assets/icon-containerlab.svg" height="48" alt="Containerlab">
+        <img src="https://cdn.simpleicons.org/wireshark/34d399?viewbox=auto" height="48" alt="Wireshark">
+        <img src="https://cdn.simpleicons.org/cisco/34d399?viewbox=auto" height="48" alt="Cisco Networking"><br>
+        <sub><code>FRRouting (OSPF/eBGP/BFD) · Containerlab · Wireshark · SDN [learning]</code></sub>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top"><code>├─ ⚙ containers_ci_cd:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=docker,git,githubactions,gitlab,kubernetes" alt="Docker, Git, GitHub Actions, GitLab CI y Kubernetes"><br>
+        <sub><code>Docker · Git · GitHub Actions · GitLab CI · Kubernetes [learning]</code></sub>
+      </td>
+      <td valign="top"><code>├─ ◉ observability_monitoring:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=prometheus,grafana" alt="Prometheus y Grafana">
+        <img src="assets/icon-alertmanager.svg" height="48" alt="Alertmanager"><br>
+        <sub><code>Prometheus · Grafana · Alertmanager · SNMP Telemetry</code></sub>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top"><code>├─ ✦ automation_iac:</code><br><br>
+        <img src="https://skillicons.dev/icons?i=python,bash,terraform" alt="Python, Bash y Terraform">
+        <img src="https://cdn.simpleicons.org/yaml/34d399?viewbox=auto" height="48" alt="YAML"><br>
+        <sub><code>Python · Bash/Shell · YAML · Terraform [learning]</code></sub>
+      </td>
+      <td valign="top"><code>╰─ ⌁ security_telecom:</code><br><br>
+        <img src="assets/icon-siem.svg" height="48" alt="SIEM y Seguridad">
+        <img src="assets/icon-rf-dsp.svg" height="48" alt="RF y DSP"><br>
+        <sub><code>Network Segmentation · Secret Hygiene · DSP / RF · SIEM [learning]</code></sub>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="2"><code>status: ready&nbsp;&nbsp;·&nbsp;&nbsp;mode: hands-on labs&nbsp;&nbsp;·&nbsp;&nbsp;[learning]: en progreso activo</code></td>
+    </tr>
+  </tfoot>
+</table>
+
+</div>
+
+---
+
+## `$ net-telemetry --radars`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/radar-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/radar-light.svg">
+    <img src="assets/radar-dark.svg" width="390" alt="Radar de habilidades en Infraestructura, Redes y DevOps">
+  </picture>&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/radar-langs-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/radar-langs-light.svg">
+    <img src="assets/radar-langs-dark.svg" width="370" alt="Radar de lenguajes y automatización">
+  </picture>
+</p>
+
+<p align="center"><sub><code>signals: infra_devops_radar · automation_stack_radar · status: healthy</code></sub></p>
+
+---
+
+<!-- SOCIALS -->
+## `$ connect --socials`
+
+<div align="center">
+
+<a href="https://angelolopez.dev/es">
+  <img src="https://img.shields.io/badge/angelolopez.dev-10B981?style=for-the-badge&amp;logo=safari&amp;logoColor=0A0A0A" alt="Portfolio angelolopez.dev">
+</a>&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/angelo-stephano-lopez-escobar-90b3a9392">
+  <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZmZmZiI%2BPHBhdGggZD0iTTE5IDNhMiAyIDAgMCAxIDIgMnYxNGEyIDIgMCAwIDEtMiAySDVhMiAyIDAgMCAxLTItMlY1YTIgMiAwIDAgMSAyLTJoMTRtLS41IDE1LjV2LTUuM2EzLjI2IDMuMjYgMCAwIDAtMy4yNi0zLjI2Yy0uODUgMC0xLjg0LjUyLTIuMjggMS4zdi0xLjExaC0yLjc5djguMzdoMi43OXYtNC45M2MwLS43Ny42Mi0xLjQgMS4zOS0xLjRhMS40IDEuNCAwIDAgMSAxLjQgMS40djQuOTNoMi43NU02Ljg4IDguNTZhMS42OCAxLjY4IDAgMCAwIDEuNjgtMS42OGMwLS45My0uNzUtMS42OS0xLjY4LTEuNjlhMS42OSAxLjY5IDAgMCAwLTEuNjkgMS42OWMwIC45My43NiAxLjY4IDEuNjkgMS42OG0xLjM5IDkuOTR2LTguMzdINS41djguMzdoMi43N3oiLz48L3N2Zz4%3D&amp;logoColor=white" alt="LinkedIn">
+</a>&nbsp;&nbsp;
+<a href="https://github.com/angelol2003l-glitch">
+  <img src="https://img.shields.io/badge/GitHub-1C1C1E?style=for-the-badge&amp;logo=github&amp;logoColor=34D399" alt="GitHub">
+</a>
+
+</div>
+
+<br>
+<br>
+
+<div align="center">
+<sub>Hecho con 💚 y mucho café desde Lima, Perú · @angelol2003l-glitch</sub>
+</div>
